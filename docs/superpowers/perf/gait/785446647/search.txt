@@ -1,0 +1,22 @@
+search seed: 785446647 (rolled)
+round 1/20 valleys=154778466,931305967,219996178,904661564 best score=-2974.8 falls=3 pace=0.674 | all sets' falls=80
+round 2/20 valleys=409860107,126212923,920272325,624725628 best score=-2960.9 falls=3 pace=0.685 | all sets' falls=80
+round 3/20 valleys=233195900,309504138,782818714,64488694 best score=-2944.6 falls=3 pace=0.685 | all sets' falls=77
+round 4/20 valleys=42234879,825245173,897425644,486157308 best score=-2994.7 falls=3 pace=0.701 | all sets' falls=73
+round 5/20 valleys=741382242,10567680,35325346,655189854 best score=-2933.9 falls=3 pace=0.627 | all sets' falls=67
+round 6/20 valleys=686979745,422440775,604880799,166338944 best score=-3882.8 falls=4 pace=0.707 | all sets' falls=85
+round 7/20 valleys=879706126,127931087,388515545,911732861 best score=-1883.7 falls=2 pace=0.647 | all sets' falls=61
+round 8/20 valleys=556635628,475861400,972911126,535225342 best score=-3344.1 falls=3 pace=0.713 | all sets' falls=57
+round 9/20 valleys=589290292,182616754,555298124,240452726 best score=-836.4 falls=1 pace=0.676 | all sets' falls=57
+round 10/20 valleys=433767560,430948626,717866001,207817872 best score=-2448.2 falls=2 pace=0.756 | all sets' falls=60
+round 11/20 valleys=135476320,818072689,552078437,52861342 best score=-847.1 falls=1 pace=0.649 | all sets' falls=51
+round 12/20 valleys=429227959,937002829,350172478,146549283 best score=-3187.0 falls=3 pace=0.671 | all sets' falls=65
+round 13/20 valleys=293323422,935356048,516723603,50284981 best score=-1787.2 falls=2 pace=0.655 | all sets' falls=45
+round 14/20 valleys=71293635,673534551,87174152,893740836 best score=-2937.6 falls=3 pace=0.728 | all sets' falls=56
+round 15/20 valleys=632469208,633607994,171708277,750954934 best score=-3047.6 falls=3 pace=0.677 | all sets' falls=60
+round 16/20 valleys=258172756,669308038,805658007,389861462 best score=-1087.7 falls=1 pace=0.643 | all sets' falls=46
+round 17/20 valleys=399992275,327139302,406521013,631887071 best score=-1821.6 falls=2 pace=0.647 | all sets' falls=48
+round 18/20 valleys=441648114,284439424,766506128,3019288 best score=-1927.3 falls=2 pace=0.689 | all sets' falls=44
+round 19/20 valleys=456595713,425247255,124956514,908449446 best score=-883.2 falls=1 pace=0.620 | all sets' falls=47
+round 20/20 valleys=797531106,572568598,691916513,319033670 best score=-806.2 falls=1 pace=0.636 | all sets' falls=47
+search done. champion: /home/user/coldsnap/.superpowers/gait-search/785446647/champion.json

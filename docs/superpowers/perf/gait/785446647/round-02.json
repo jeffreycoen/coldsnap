@@ -1,0 +1,227 @@
+{
+ "round": 2,
+ "seeds": [
+  409860107,
+  126212923,
+  920272325,
+  624725628
+ ],
+ "tally": [
+  {
+   "si": 9,
+   "set": {
+    "tune.yawSS": 1,
+    "tune.yawSSd": 0.9240544067028519,
+    "tune.turnDS": 0.3562383214892958,
+    "tune.windCap": 0.25,
+    "tune.yawLatch": 0.12,
+    "k.tSS": 0.7057473370815189,
+    "k.kDCM": 2,
+    "k.kCapture": 1.482781171246489,
+    "k.raibert": 0.9184254371121544,
+    "_govCap": 0.62
+   },
+   "score": -2960.9280000000003,
+   "falls": 3,
+   "pace": 0.684525
+  },
+  {
+   "si": 1,
+   "set": {
+    "tune.yawSS": 1.0658592841048522,
+    "tune.yawSSd": 1,
+    "tune.turnDS": 0.3427669384619615,
+    "tune.windCap": 0.2232805889580374,
+    "tune.yawLatch": 0.11354581197463055,
+    "k.tSS": 0.7057473370815189,
+    "k.kDCM": 1.6825359217345257,
+    "k.kCapture": 1.348459031835435,
+    "k.raibert": 1.3,
+    "_govCap": 0.62
+   },
+   "score": -4015.987,
+   "falls": 4,
+   "pace": 0.665675
+  },
+  {
+   "si": 4,
+   "set": {
+    "tune.yawSS": 1.0658592841048522,
+    "tune.yawSSd": 1,
+    "tune.turnDS": 0.33087072768165354,
+    "tune.windCap": 0.25,
+    "tune.yawLatch": 0.11354581197463055,
+    "k.tSS": 0.7057473370815189,
+    "k.kDCM": 2.2078071528751826,
+    "k.kCapture": 1.348459031835435,
+    "k.raibert": 1.236531983870458,
+    "_govCap": 0.5192283497903394
+   },
+   "score": -4900.8550000000005,
+   "falls": 5,
+   "pace": 0.676775
+  },
+  {
+   "si": 0,
+   "set": {
+    "tune.yawSS": 1,
+    "tune.yawSSd": 1,
+    "tune.turnDS": 0.35,
+    "tune.windCap": 0.268636262706883,
+    "tune.yawLatch": 0.12,
+    "k.tSS": 0.7057473370815189,
+    "k.kDCM": 2,
+    "k.kCapture": 1.482781171246489,
+    "k.raibert": 1.006423305980489,
+    "_govCap": 0.62
+   },
+   "score": -4993.5740000000005,
+   "falls": 5,
+   "pace": 0.690175
+  },
+  {
+   "si": 7,
+   "set": {
+    "tune.yawSS": 1.0658592841048522,
+    "tune.yawSSd": 1,
+    "tune.turnDS": 0.3427669384619615,
+    "tune.windCap": 0.2232805889580374,
+    "tune.yawLatch": 0.11354581197463055,
+    "k.tSS": 0.7057473370815189,
+    "k.kDCM": 1.6825359217345257,
+    "k.kCapture": 1.348459031835435,
+    "k.raibert": 1.1837240056813623,
+    "_govCap": 0.62
+   },
+   "score": -5926.156000000001,
+   "falls": 6,
+   "pace": 0.705525
+  },
+  {
+   "si": 2,
+   "set": {
+    "tune.yawSS": 1,
+    "tune.yawSSd": 1,
+    "tune.turnDS": 0.3562383214892958,
+    "tune.windCap": 0.25,
+    "tune.yawLatch": 0.12,
+    "k.tSS": 0.8206373618877764,
+    "k.kDCM": 2,
+    "k.kCapture": 1.3,
+    "k.raibert": 1.3,
+    "_govCap": 0.62
+   },
+   "score": -7125.5779999999995,
+   "falls": 7,
+   "pace": 0.691225
+  },
+  {
+   "si": 8,
+   "set": {
+    "tune.yawSS": 0.8241546016503472,
+    "tune.yawSSd": 1.4785976738251851,
+    "tune.turnDS": 0.3427669384619615,
+    "tune.windCap": 0.2232805889580374,
+    "tune.yawLatch": 0.11354581197463055,
+    "k.tSS": 0.7057473370815189,
+    "k.kDCM": 2,
+    "k.kCapture": 1.348459031835435,
+    "k.raibert": 1.3,
+    "_govCap": 0.62
+   },
+   "score": -7903.839,
+   "falls": 8,
+   "pace": 0.681325
+  },
+  {
+   "si": 6,
+   "set": {
+    "tune.yawSS": 1,
+    "tune.yawSSd": 1,
+    "tune.turnDS": 0.38860197649578104,
+    "tune.windCap": 0.23036236019323073,
+    "tune.yawLatch": 0.15434445206574637,
+    "k.tSS": 0.535825096430158,
+    "k.kDCM": 2.053268763732725,
+    "k.kCapture": 1.0729697444054542,
+    "k.raibert": 1.3,
+    "_govCap": 0.738368724932364
+   },
+   "score": -8831.933,
+   "falls": 7,
+   "pace": 0.6956
+  },
+  {
+   "si": 11,
+   "set": {
+    "tune.yawSS": 1,
+    "tune.yawSSd": 1,
+    "tune.turnDS": 0.35,
+    "tune.windCap": 0.26303450658864336,
+    "tune.yawLatch": 0.12,
+    "k.tSS": 0.7057473370815189,
+    "k.kDCM": 2,
+    "k.kCapture": 1.1667535347089697,
+    "k.raibert": 1.300989658828805,
+    "_govCap": 0.62
+   },
+   "score": -9600.202,
+   "falls": 9,
+   "pace": 0.72175
+  },
+  {
+   "si": 3,
+   "set": {
+    "tune.yawSS": 1.0658592841048522,
+    "tune.yawSSd": 1.1286320295655539,
+    "tune.turnDS": 0.35,
+    "tune.windCap": 0.2232805889580374,
+    "tune.yawLatch": 0.12,
+    "k.tSS": 0.7057473370815189,
+    "k.kDCM": 2,
+    "k.kCapture": 1.8497279487450093,
+    "k.raibert": 1.204358192510134,
+    "_govCap": 0.62
+   },
+   "score": -9963.827,
+   "falls": 10,
+   "pace": 0.70235
+  },
+  {
+   "si": 10,
+   "set": {
+    "tune.yawSS": 1,
+    "tune.yawSSd": 1,
+    "tune.turnDS": 0.34896620459278654,
+    "tune.windCap": 0.25,
+    "tune.yawLatch": 0.12,
+    "k.tSS": 0.8206373618877764,
+    "k.kDCM": 1.8194657139985735,
+    "k.kCapture": 1.3,
+    "k.raibert": 1.3,
+    "_govCap": 0.62
+   },
+   "score": -10150.896999999999,
+   "falls": 7,
+   "pace": 0.6897249999999999
+  },
+  {
+   "si": 5,
+   "set": {
+    "tune.yawSS": 1,
+    "tune.yawSSd": 0.8284618657502372,
+    "tune.turnDS": 0.40928114567268736,
+    "tune.windCap": 0.2544414581356626,
+    "tune.yawLatch": 0.12,
+    "k.tSS": 0.5181528454098615,
+    "k.kDCM": 1.6344704432853425,
+    "k.kCapture": 1.3,
+    "k.raibert": 1.07109414899161,
+    "_govCap": 0.62
+   },
+   "score": -10307.92,
+   "falls": 9,
+   "pace": 0.616875
+  }
+ ]
+}
