@@ -83,7 +83,7 @@ A goal is dealt only if its target exists and a walkable way reaches it. The mis
 
 | Task | Mark | What lands | Suggested model | Status |
 |---|---|---|---|---|
-| T1 | 0.7.1 | The courses and the search: the two courses, the score, the breeding, the fresh-ground proof, as a measuring script. No game change. | Sonnet: the script is written and checked in the task plan; the task copies it in | SERVED |
+| T1 | 0.7.1 | The courses and the search: the two courses, the score, the breeding, the fresh-ground proof, as a measuring script. No game change. | Sonnet: the script is written and checked in the task plan; the task copies it in | LANDED — mark 0.7.1; depot-lint 0 PASS / 0 FAIL (green), smoke start,phone 9 PASS / 0 FAIL |
 | T2 | 0.7.2 | The search is run and its champion proven on fresh valleys. The report. No game change. | Sonnet: runs the script and reports | PLANNED |
 | T3 | 0.7.3 | The new walking: the champion's ten numbers into the engine, if the proof held. | Sonnet: numbers copied from the report | PLANNED |
 | T4 | 0.7.4 | The door and the mode: the start-screen button, the war booting with the player's side as one walker and nothing else, the enemy as the war fields it. | Sonnet | PLANNED |
