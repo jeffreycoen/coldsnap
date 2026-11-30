@@ -89,11 +89,11 @@ A goal is dealt only if its target exists and a walkable way reaches it. The mis
 | T4 | 0.7.4 | The door and the mode: the start-screen button, the war booting with the player's side as one walker and nothing else, the enemy as the war fields it. | Sonnet | LANDED — mark 0.7.4. Gates: depot-test 1763 PASS / 0 FAIL, depot-lint PASS, smoke start,phone,drop 13 PASS / 0 FAIL. |
 | T5 | 0.7.5 | The drop: the fall, the braking, the landing, the crater, the held war. | Sonnet | LANDED — mark 0.7.5. Gates: depot-test 1781 PASS / 0 FAIL, depot-lint PASS, smoke start,phone,drop 13 PASS / 0 FAIL. |
 | T6 | 0.7.6 | The hands: the walker's sticks and buttons on phone and desktop, with the squad and build controls gone from this mode. | Sonnet | LANDED — mark 0.7.6. Gates: depot-lint PASS, smoke start,phone,drop 18 PASS / 0 FAIL. |
-| T7 | 0.7.7 | The readout: the joint drawing, the gas gauge, the rockets' burn, phone and desktop. | Sonnet | LANDED — mark 0.7.6. Gates: depot-lint PASS, smoke start,phone,drop 18 PASS / 0 FAIL. |
+| T7 | 0.7.7 | The readout: the joint drawing, the gas gauge, the rockets' burn, phone and desktop. | Sonnet | PLANNED |
 | T8 | 0.7.8 | The mission maker: the goals from the seed, the mission card, the win and the loss. | Fable: six goal kinds each need a target check and a way check on any seed | PLANNED |
-| T9 | 0.7.9 | The enemy walker: standing at the depot on its missions, bought by the enemy's rule on the others. | Sonnet | LANDED — mark 0.7.6. Gates: depot-lint PASS, smoke start,phone,drop 18 PASS / 0 FAIL. |
-| T10 | 0.7.10 | The chain, the end card, WATCH AGAIN, and the replay link. | Sonnet | LANDED — mark 0.7.6. Gates: depot-lint PASS, smoke start,phone,drop 18 PASS / 0 FAIL. |
-| T11 | 0.7.11 | The closeout: the README's claims and pictures checked against the shipped mode. | Sonnet | LANDED — mark 0.7.6. Gates: depot-lint PASS, smoke start,phone,drop 18 PASS / 0 FAIL. |
+| T9 | 0.7.9 | The enemy walker: standing at the depot on its missions, bought by the enemy's rule on the others. | Sonnet | PLANNED |
+| T10 | 0.7.10 | The chain, the end card, WATCH AGAIN, and the replay link. | Sonnet | PLANNED |
+| T11 | 0.7.11 | The closeout: the README's claims and pictures checked against the shipped mode. | Sonnet | PLANNED |
 
 Each task's full plan is its own file, written and served alone, with its reading list, its steps, and its code, after this skeleton is approved. T1 is first.
 
