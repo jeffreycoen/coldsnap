@@ -757,10 +757,16 @@ export function buildMech(world, opts = {}) {
   // raibert/servo-stiffness/latch all measured flat).
   mech.k.tSS *= 1.21;
   mech.k.stepPeriod = mech.k.tSS + mech.k.tDS;
-  mech.k.kCapture = 1.3;
+  mech.k.kCapture = 1.2911296885309729;
+  // the gait search's champion (seed 785446647): on 20 fresh valleys it fell
+  // 65 times in 380 legs where the numbers before it fell 142, at a march
+  // pace of 0.6846 m/s against 0.6965. Record: docs/superpowers/perf/gait/785446647/
+  mech.k.kDCM = 1;
+  mech.k.raibert = 0.65;
+  mech._govCap = 0.31;
   mech.groundC = (0.01 * L) / (M * world.gravity); // spec §4, m/N
   // loop gains, sweepable (defaults = shipped tune)
-  mech.tune = { fzBase: 0.95, fzKp: 2.0, fzKd: 1.6, fzCap: 1.15, floorG: 0.85, katt: 1.2, cmgKp: 2.2, cmgKd: 0.55, cmgSlew: 1.5, yawSS: 1.0, yawSSd: 1.0, turnDS: 0.35, windCap: 0.25, afRate: 0.25, standTurn: 0.8, yawLatch: 0.12, kickLean: 0.5, kickDur: 1.15, kickReach: 1.2, kickH: 0.9 } // punt-suite 4/4 (advisor sweep 2026-08-01); // sortie-swept: full SS yaw spring + heavy SS damping + slow DS turn = 4/6 clean vs 0/6
+  mech.tune = { fzBase: 0.95, fzKp: 2.0, fzKd: 1.6, fzCap: 1.15, floorG: 0.85, katt: 1.2, cmgKp: 2.2, cmgKd: 0.55, cmgSlew: 1.5, yawSS: 0.9537783158985098, yawSSd: 0.827736057057352, turnDS: 0.3458790542251583, windCap: 0.19563259585511789, afRate: 0.25, standTurn: 0.8, yawLatch: 0.07537040787291285, kickLean: 0.5, kickDur: 1.15, kickReach: 1.2, kickH: 0.9 } // punt-suite 4/4 (advisor sweep 2026-08-01); // sortie-swept: full SS yaw spring + heavy SS damping + slow DS turn = 4/6 clean vs 0/6
   // retune the arm dampers with FINAL mass + true gait omega (build-time
   // first pass used running totals — Den Hartog is sensitive to mu/wSway)
   if (mech.arms) for (const sd of ["L", "R"]) {
