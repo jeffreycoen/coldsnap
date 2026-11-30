@@ -245,9 +245,44 @@ try {
     await page.waitForFunction(() => document.querySelector("[data-mech-aiml]") || document.body.innerText.includes("MISSILES") || document.body.innerText.includes("FIRE"), { timeout: 10000 }).catch(() => {});
     const taken = await page.evaluate(() => !document.querySelector("[data-drop-go]") && !document.querySelector("[data-possess-release]") && !document.querySelector("[data-build-toggle]"));
     ok("drop: the walker is taken, with no RELEASE and no BUILD on screen", taken);
+    // 0.7.6: the hands. Desktop: the key card is up, the chip reads WALKER, the purse and SPARE OURS are gone.
+    const deskHands = await page.evaluate(() => ({ keys: !!document.querySelector("[data-drop-keys]"), chip: (document.querySelector("[data-possessed-chip]") || {}).textContent, spare: !!document.querySelector("[data-holdarea]") }));
+    ok(`drop: desktop shows the key card and the WALKER chip, no SPARE OURS [${deskHands.chip}]`, deskHands.keys && deskHands.chip === "WALKER" && !deskHands.spare);
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.querySelector('[data-menu="drop"]'), { timeout: 10000 });
     ok("drop: ESC returns to menu", true);
+    // 0.7.6: the hands on a phone: every walker control is on screen and no two overlap.
+    const ph = await browser.newPage();
+    ph.on("pageerror", (e) => pageErrors.push(String(e)));
+    await ph.emulate({
+      viewport: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+      userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15",
+    });
+    await ph.evaluateOnNewDocument(() => { try { localStorage.setItem("coldsnap-wf-cards", JSON.stringify({ rev: 1, seen: ["*"] })); localStorage.setItem("coldsnap-screen", "menu"); } catch (e) {} });
+    await ph.goto(dpURL, { waitUntil: "networkidle0" });
+    await ph.waitForSelector('[data-menu="drop"]', { timeout: 15000 });
+    await ph.tap('[data-menu="drop"]');
+    await ph.waitForFunction(() => typeof window.__DEPOT__ === "function", { timeout: 30000 });
+    await ph.evaluate(() => document.querySelector("[data-drop-go]").click());
+    await ph.waitForSelector("[data-mech-leap]", { timeout: 15000 });
+    const hands = await ph.evaluate(() => {
+      const names = ["data-joy", "data-joyr", "data-possess-fire", "data-mech-punt", "data-mech-msl", "data-mech-brg", "data-mech-leap", "data-mech-rangeslider", "data-mech-aiml", "data-mech-aimr"];
+      const rects = names.map((n) => { const e = document.querySelector("[" + n + "]"); if (!e) return { n, missing: true }; const r = e.getBoundingClientRect(); return { n, l: r.left, t: r.top, r: r.right, b: r.bottom }; });
+      const missing = rects.filter((r) => r.missing).map((r) => r.n);
+      const off = rects.filter((r) => !r.missing && (r.l < 0 || r.t < 0 || r.r > window.innerWidth || r.b > window.innerHeight)).map((r) => r.n);
+      const hits = [];
+      for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+        const a = rects[i], b = rects[j];
+        if (a.missing || b.missing) continue;
+        if (a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1) hits.push(a.n + "+" + b.n);
+      }
+      return { missing, off, hits, keys: !!document.querySelector("[data-drop-keys]"), kick: (document.querySelector("[data-mech-punt]") || {}).textContent };
+    });
+    ok(`drop: phone shows all ten walker controls [missing: ${hands.missing.join(",") || "none"}]`, hands.missing.length === 0);
+    ok(`drop: phone keeps every control on the screen [off: ${hands.off.join(",") || "none"}]`, hands.off.length === 0);
+    ok(`drop: phone has no two controls overlapping [${hands.hits.join(",") || "none"}]`, hands.hits.length === 0);
+    ok(`drop: phone reads KICK and shows no key card [${hands.kick}]`, hands.kick && hands.kick.trim() === "KICK" && !hands.keys);
+    await ph.close();
   }
 
   ok("no page errors during the run", pageErrors.length === 0);

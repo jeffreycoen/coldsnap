@@ -51,6 +51,7 @@ import { installDepotHooks } from "./hooks.js";
 import { countAwake } from "./witness.js";
 import { makeSlice, sliceFrame, sliceRest } from "./slice.js"; // 0.6.12: the frame slice — the loop's law, in its own file
 import { makeMechLeap } from "./mechleap.js";
+import { HANDS, dropKey, DropKeys } from "./DropHands.jsx"; // 0.7.6: WALKER DROP's hands
 
 // The quartermaster's quiet flag — the purpose lines speak in the
 // first war only, then go quiet for good once the first bell has rung.
@@ -528,6 +529,11 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
         // the right mouse button IS the coax trigger — held, like FIRE/MG.
         // Checked before the left-button main-gun branch so a right-click
         // never falls through to it.
+        // WALKER DROP (0.7.6): the right button looses the missiles. Consumed, never a pan or a tap.
+        if (drop && input.possess && input.possess.kind === "mech" && e.pointerType === "mouse" && e.button === 2) {
+          (input.mechWant || (input.mechWant = {})).msl = true;
+          return;
+        }
         if (input.possess && input.possess.kind === "vehicle" && e.pointerType === "mouse" && e.button === 2) {
           // The APC has no coax-and-main-gun split — one gun, FIRE
           // alone. A right-click on the APC does nothing (consumed, not
@@ -634,6 +640,10 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
             else if (k === "t") w.face = true;
             else if (k === "l") view._leapPress = true;
           }
+          // WALKER DROP (0.7.6): space leaps, F kicks, beside the war's own keys
+          const dk = drop ? dropKey(k) : null;
+          if (dk === "leap") { view._leapPress = true; e.preventDefault(); }
+          else if (dk === "punt") (input.mechWant || (input.mechWant = {})).punt = true;
         }
         onKey(e, true);
       };
@@ -1915,9 +1925,9 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
     <div style={P.root}>
       <canvas key={runId} ref={canvasRef} style={P.cv} />
       <canvas key={"clock" + runId} ref={clockRef} data-sick-clock style={{ ...P.cv, pointerEvents: "none", zIndex: 3 }} />
-      {hud.possessed && (
+      {hud.possessed && !(drop && isTouch) && (
         <div data-possessed-chip style={{ position: "absolute", top: 8, left: "50%", transform: "translateX(-50%)", zIndex: 6, background: "rgba(14,18,24,0.88)", border: "1px solid #7dffa8", color: "#7dffa8", borderRadius: 6, padding: "3px 12px", fontSize: 12, letterSpacing: 1, pointerEvents: "none" }}>
-          POSSESSED — {hud.possessed.label}
+          {drop ? "WALKER" : <>POSSESSED — {hud.possessed.label}</>}
         </div>
       )}
       {/* No stick for towers — they don't walk. */}
@@ -1979,7 +1989,7 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
           is what actually attempts a volley, at most once per sim tick. */}
       {isTouch && hud.possessed && (
         <button data-possess-fire ref={fireBtnRef}
-          style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 16, zIndex: 7, width: 64, height: 64, borderRadius: "50%", borderColor: "#ff6b5e", color: "#ff6b5e", fontWeight: "bold", background: "#2a1418", touchAction: "none" }}
+          style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 16, zIndex: 7, width: 64, height: 64, borderRadius: "50%", borderColor: "#ff6b5e", color: "#ff6b5e", fontWeight: "bold", background: "#2a1418", touchAction: "none", ...(drop ? HANDS.fire : null) }}
           onPointerDown={(e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setFireHeld(true); }}
           onPointerUp={(e) => { e.stopPropagation(); setFireHeld(false); }}
           onPointerCancel={(e) => { e.stopPropagation(); setFireHeld(false); }}>
@@ -2004,22 +2014,22 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
         <>
           <button data-mech-punt
             onPointerDown={(e) => { e.stopPropagation(); const C = stateRef.current; if (C) (C.input.mechWant || (C.input.mechWant = {})).punt = true; }}
-            style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 100, zIndex: 7, touchAction: "none" }}>
-            PUNT
+            style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 100, zIndex: 7, touchAction: "none", ...(drop ? HANDS.punt : null) }}>
+            {drop ? "KICK" : "PUNT"}
           </button>
           <button data-mech-msl
             onPointerDown={(e) => { e.stopPropagation(); const C = stateRef.current; if (C) (C.input.mechWant || (C.input.mechWant = {})).msl = true; }}
-            style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 152, zIndex: 7, touchAction: "none", opacity: hud.possessed.mslCd > 0.1 ? 0.5 : 1, color: hud.possessed.mslCd > 0.1 ? "#7a6055" : "#e8c9b8" }}>
+            style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 152, zIndex: 7, touchAction: "none", opacity: hud.possessed.mslCd > 0.1 ? 0.5 : 1, color: hud.possessed.mslCd > 0.1 ? "#7a6055" : "#e8c9b8", ...(drop ? HANDS.msl : null) }}>
             {hud.possessed.mslCd > 0.1 ? "▲▲ " + Math.ceil(hud.possessed.mslCd) + "s" : "▲▲ MSL"}
           </button>
           <button data-mech-brg
             onPointerDown={(e) => { e.stopPropagation(); const C = stateRef.current; if (C) (C.input.mechWant || (C.input.mechWant = {})).brg = true; }}
-            style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 204, zIndex: 7, touchAction: "none", opacity: hud.possessed.brgCd > 0.1 ? 0.5 : 1, color: hud.possessed.brgCd > 0.1 ? "#7a6055" : "#e8c9b8" }}>
+            style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 204, zIndex: 7, touchAction: "none", opacity: hud.possessed.brgCd > 0.1 ? 0.5 : 1, color: hud.possessed.brgCd > 0.1 ? "#7a6055" : "#e8c9b8", ...(drop ? HANDS.brg : null) }}>
             {hud.possessed.brgCd > 0.1 ? "▲▲▲ " + Math.ceil(hud.possessed.brgCd) + "s" : "▲▲▲ BRG"}
           </button>
           <button data-mech-leap
             onPointerDown={(e) => { e.stopPropagation(); const C = stateRef.current; if (C) C.view._leapPress = true; }}
-            style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 256, zIndex: 7, touchAction: "none" }}>
+            style={{ ...P.btnBig, position: "absolute", right: 132, bottom: 256, zIndex: 7, touchAction: "none", ...(drop ? HANDS.leap : null) }}>
             LEAP
           </button>
           <div data-mech-rangeslider
@@ -2048,17 +2058,18 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
             onPointerUp={(e) => { e.stopPropagation(); const C = stateRef.current; if (C) C.view.mechAimHeld = 0; }}
             onPointerLeave={() => { const C = stateRef.current; if (C) C.view.mechAimHeld = 0; }}
             onPointerCancel={() => { const C = stateRef.current; if (C) C.view.mechAimHeld = 0; }}
-            style={{ ...P.btnBig, position: "absolute", left: "calc(50% - 100px)", bottom: 16, width: 56, zIndex: 7, touchAction: "none" }}>{"◀"}</button>
+            style={{ ...P.btnBig, position: "absolute", left: "calc(50% - 100px)", bottom: 16, width: 56, zIndex: 7, touchAction: "none", ...(drop ? HANDS.aim : null) }}>{"◀"}</button>
           <button data-mech-aimr
             onPointerDown={(e) => { e.stopPropagation(); const C = stateRef.current; if (C) C.view.mechAimHeld = 1; }}
             onPointerUp={(e) => { e.stopPropagation(); const C = stateRef.current; if (C) C.view.mechAimHeld = 0; }}
             onPointerLeave={() => { const C = stateRef.current; if (C) C.view.mechAimHeld = 0; }}
             onPointerCancel={() => { const C = stateRef.current; if (C) C.view.mechAimHeld = 0; }}
-            style={{ ...P.btnBig, position: "absolute", left: "calc(50% + 44px)", bottom: 16, width: 56, zIndex: 7, touchAction: "none" }}>{"▶"}</button>
+            style={{ ...P.btnBig, position: "absolute", left: "calc(50% + 44px)", bottom: 16, width: 56, zIndex: 7, touchAction: "none", ...(drop ? HANDS.aim : null) }}>{"▶"}</button>
         </>
       )}
+      {drop && !isTouch && hud.started && hud.possessed && !hud.gameOver && !hud.victory && <DropKeys />}
       <div style={P.top}>
-        <div style={P.stat} {...teachPress("scrap")}><span style={{ color: "#ffd27a" }}>◆</span>{hud.resources}</div>
+        {!drop && <div style={P.stat} {...teachPress("scrap")}><span style={{ color: "#ffd27a" }}>◆</span>{hud.resources}</div>}
         {!dev && (
           <div data-bell style={{ ...P.stat, cursor: hud.lastDispatch ? "pointer" : "default" }}
             onClick={() => { if (hud.lastDispatch) setRereadDispatch(true); }}
@@ -2122,9 +2133,9 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
         <button data-wind style={{ ...P.btn, padding: isTouch ? "5px 10px" : "4px 10px", borderColor: hud.windOn ? "#7fd7ff" : "#48515f", opacity: hud.windOn ? 1 : 0.6 }} title="wind (drift on every shot, both sides)" onClick={toggleWind} {...teachPress("wind")}>
           WIND {hud.windOn ? "ON" : "OFF"}
         </button>
-        <button data-holdarea style={{ ...P.btn, padding: isTouch ? "5px 10px" : "4px 10px", borderColor: hud.holdAreaOn ? "#7fd7ff" : "#48515f", opacity: hud.holdAreaOn ? 1 : 0.6 }} title="area weapons (tesla chain, davy blast) hold fire while one of your own stands in the spread" onClick={toggleHoldArea} {...teachPress("spare_ours")}>
+        {!drop && <button data-holdarea style={{ ...P.btn, padding: isTouch ? "5px 10px" : "4px 10px", borderColor: hud.holdAreaOn ? "#7fd7ff" : "#48515f", opacity: hud.holdAreaOn ? 1 : 0.6 }} title="area weapons (tesla chain, davy blast) hold fire while one of your own stands in the spread" onClick={toggleHoldArea} {...teachPress("spare_ours")}>
           SPARE OURS {hud.holdAreaOn ? "ON" : "OFF"}
-        </button>
+        </button>}
         <button style={{ ...P.btn, padding: isTouch ? "5px 10px" : "4px 10px", opacity: hud.muted ? 0.5 : 1 }} onClick={toggleMute}>
           {hud.muted ? "🔇" : "🔊"}
         </button>
