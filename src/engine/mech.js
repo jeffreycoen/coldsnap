@@ -3447,6 +3447,25 @@ export function mechBarrage(world, mech) {
 // energy arithmetic: launch costs (1/2)mv^2; the cushion's gas share
 // covers the vertical brake and the vectored travel shed. Total
 // ~1.05 mv^2 buys range d = 0.94 v^2 / g. Solved for the store.
+// THE DROP (0.7.5): the machine set high over a mark with a full store,
+// legs tucked, handed to the leap's own fly and brake law. It falls, burns,
+// catches, and stands by the code a leap lands with. Nothing here is new
+// physics: placement, a full store, and the leap's record.
+export function mechDrop(world, mech, x, z, yaw, height) {
+  placeMech(world, mech, x, z, yaw || 0);
+  for (const b of mech.links) { b.pos.y += height; b.airT = 0; }
+  for (const side of ["L", "R"]) {
+    const lg = mech.legs[side];
+    lg.hipPitch.target = -0.55; lg.knee.target = 1.2;
+    lg.anklePitch.target = -0.6; lg.hipRoll.target = 0; lg.ankleRoll.target = 0;
+    if (lg.hipYaw) lg.hipYaw.target = 0;
+  }
+  mech.gasJ = mech.gasMax;
+  mech.leap = { phase: "fly", t: 0, tgt: { x, z }, d: 0, rho: 1, tgtY: world.field.heightAt(x, z) };
+  mech.state.mode = "LEAP";
+  mech.state.spawnDone = true; // it lands as a leap lands: a settled machine, full authority, no spawn ramp
+  return true;
+}
 export function mechLeapRange(mech) {
   const v2 = (mech.gasJ || 0) / (1.05 * mech.mass);
   return Math.min(mech.leapRMax || 28, Math.max(0, 0.94 * v2 / 9.81));

@@ -2,6 +2,7 @@
 // Advances the war by one fixed step: enemies, towers, the bell, spawning,
 // income, territory, devices, the event drain. See api.js's TickInput/
 // TickFlags typedefs and CLAUDE.md's standing orders for the contract.
+import { dropHolds, stepDrop } from "./drop.js";
 import { addBody } from "../engine/core.js";
 import { mechFire, mechMissiles, mechBarrage, mechPunt, mechAboutFace } from "../engine/mech.js";
 import { possessedArmorFire, possessedArmorMg, mechSighted } from "./drivers.js";
@@ -197,7 +198,7 @@ export function tickWar(war, sdt, input) {
   stampEnd(run, world.t);
 
   const ws = run.ws;
-  if (run.started && !run.gameOver && !run.victory) {
+  if (run.started && !run.gameOver && !run.victory && !dropHolds(run)) { // 0.7.5: the war holds while the walker falls
     // THE CLOCK. Read off world.t — the fixed-step sim clock — never
     // wall time and never a React value; a paused run holds the bell
     // exactly where it stood because world.t stops with it.
@@ -278,6 +279,7 @@ export function tickWar(war, sdt, input) {
   }
   cbs.flushFlow(); // 0.6.11: the road map's one redraw, before the enemy reads it
   stepDepot(world, grid, cbs.onStructureLost, town, cbs.onRuin, T, input.discipline, run, input, map);
+  if (run.drop && run.started && stepDrop(world, run) === "struck") flags.dressing = true; // 0.7.5: the fall, the dish, the landing
   // POSSESSION (P4 T2, mk0.91): THE TRIGGER. At most one volley
   // attempt per sim tick — cooldowns (possessedVolley's own
   // u.fireCd gate) do the real limiting, not this flag.

@@ -14,6 +14,7 @@ import { makeTerritory, EMIT } from "./territory.js";
 import { makeSight } from "./sight.js";
 import { makeRegiment } from "./economy.js";
 import { musterFreshStart, parkMech } from "./muster.js";
+import { startDrop } from "./drop.js";
 import { spawnOutbreak } from "./dead.js";
 import { spawnPeople } from "./people.js";
 
@@ -403,6 +404,7 @@ export function bootWar(opts = {}) {
     run.draft = null; run.resources = 0;
     const hull = parkMech(world, grid, field, depotP, 1, map);
     if (hull) run.drop.mechId = hull.id;
+    startDrop(world, run, grid); // 0.7.5: the walker begins high over its mark
   }
   // Step 5. The run state itself, straight off the file. The bell is the
   // ONE deliberate exception: the countdown restarts at a full period
