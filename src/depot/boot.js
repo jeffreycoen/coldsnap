@@ -13,7 +13,7 @@ import { restoreBodies, restoreWelds, restoreCensus, restoreSquads } from "./sav
 import { makeTerritory, EMIT } from "./territory.js";
 import { makeSight } from "./sight.js";
 import { makeRegiment } from "./economy.js";
-import { musterFreshStart } from "./muster.js";
+import { musterFreshStart, parkMech } from "./muster.js";
 import { spawnOutbreak } from "./dead.js";
 import { spawnPeople } from "./people.js";
 
@@ -394,6 +394,16 @@ export function bootWar(opts = {}) {
   // as bodies off the file.
   if (opts.outbreak) run.outbreak = true;
   if (!RES && opts.outbreak) { spawnOutbreak(world, map); spawnPeople(world, map); } // 0.6.2: the people at their doors, draw-free
+  // WALKER DROP (0.7.4): the mode flag rides the run only when set, so the
+  // war's run carries no key and its hash is untouched. The player fields
+  // one walker and nothing else: no draft, no purse. The enemy drafts and
+  // fields as the war does. The walker is parked draw-free.
+  if (opts.drop) {
+    run.drop = { mechId: null };
+    run.draft = null; run.resources = 0;
+    const hull = parkMech(world, grid, field, depotP, 1, map);
+    if (hull) run.drop.mechId = hull.id;
+  }
   // Step 5. The run state itself, straight off the file. The bell is the
   // ONE deliberate exception: the countdown restarts at a full period
   // rather than resuming a half-elapsed one (ratified — simpler, and

@@ -135,6 +135,11 @@ function drainEvents(war, flags) {
   // stubbed regiment-destroyed hook) — same function depot-test.mjs
   // drives headlessly.
   checkLoss(run);
+  // WALKER DROP (0.7.4): the walker is the player's life. Its hull dead, the mission is lost.
+  if (run.drop && !run.gameOver && !run.victory) {
+    const wk = run.drop.mechId != null ? world.byId.get(run.drop.mechId) : null;
+    if (!wk || !wk.alive) { run.gameOver = true; run.walkerLost = true; }
+  }
   return evs;
 }
 

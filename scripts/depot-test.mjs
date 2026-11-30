@@ -72,4 +72,5 @@ await import("./tests/55-the-live-lists.mjs");
 await import("./tests/56-the-bang.mjs");
 await import("./tests/57-the-frame-slice.mjs");
 await import("./tests/58-the-new-walking.mjs");
+await import("./tests/59-the-walker-drop.mjs");
 finish();

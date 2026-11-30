@@ -1379,6 +1379,7 @@ export function depotStandingFraction(census, byId) {
 // and the other's own guard keeps it from overwriting the outcome.
 export function checkDepotBreach(S, fraction) {
   if (S.gameOver || S.victory) return false;
+  if (S.drop) return false; // WALKER DROP (0.7.4): the old depot is not the player's life; the walker is
   if (fraction < DEPOT_BREACH_FRAC) {
     S.gameOver = true;
     S.breach = true;

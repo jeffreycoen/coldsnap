@@ -71,7 +71,7 @@ function detectTouch() {
 // and hands the data down already validated, so this mount effect stays
 // synchronous — a boot that awaited storage mid-construction would be a world
 // half-built for however long the read took.
-export default function DepotGame({ onExit, resume = null, dev = false, seed: menuSeed = null, outbreak = false }) {
+export default function DepotGame({ onExit, resume = null, dev = false, seed: menuSeed = null, outbreak = false, drop = false }) {
   const canvasRef = useRef(null);
   const clockRef = useRef(null); // 0.6.6: the sick clock's own layer
   const stateRef = useRef(null);
@@ -192,7 +192,7 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
         : Number.isFinite(urlSeed) ? urlSeed
         : menuSeedRef.current != null ? menuSeedRef.current
         : Math.floor(Date.now() % 1000000);
-      const war = bootWar({ seed, resume: RES, dev, outbreak });
+      const war = bootWar({ seed, resume: RES, dev, outbreak, drop });
       const saveKey = outbreak ? OUTBREAK_SAVE_KEY : SAVE_KEY; // 0.6.1: the outbreak's own slot
       const { map, field, grid, world, T, town, run } = war;
       const depotCensus = war.census, depotCensus2 = war.census2;
@@ -684,7 +684,7 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
 
       let saveStat = null;
       const saveFront = () => {
-        if (dev) return; // the sandbox never saves — the one rng draw below is never drawn either (no live stream compares against a sandbox run)
+        if (dev || drop) return; // the sandbox never saves — the one rng draw below is never drawn either (no live stream compares against a sandbox run); WALKER DROP (0.7.4) owns no slot yet
         try {
           const t0 = performance.now();
           const json = serializeRun(war, { smears: R.smearLog ? R.smearLog() : [] });
@@ -704,7 +704,7 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
       // BEFORE the end card mounts. Idempotent — the first verdict tick owns
       // it, same discipline as stampEnd.
       const burnSave = () => {
-        if (dev) return; // the sandbox owns no slot to burn — a real front's save must survive a sandbox session untouched
+        if (dev || drop) return; // the sandbox owns no slot to burn — a real front's save must survive a sandbox session untouched; nor does WALKER DROP (0.7.4)
         if (run._saveBurned) return;
         run._saveBurned = true;
         burnFront(saveKey);
@@ -1726,6 +1726,8 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
     }
     C.view._placeQueue = null; // the war has begun — the ticker must yield nothing
     C.run.started = true;
+    // WALKER DROP (0.7.4): the walker is taken by the war's own take-control door, at once.
+    if (C.run.drop && C.run.drop.mechId != null && C.view.takeControlVehicle) { C.view.selVehId = C.run.drop.mechId; C.view.selArmedAt = 0; C.view.takeControlVehicle(); }
     if (C.view.teachFire) C.view.teachFire("desktop_keys");
     setHud((h) => ({ ...h, started: true, placing: null }));
   };
@@ -1958,7 +1960,7 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
           <div ref={joyRKnobRef} style={{ position: "absolute", left: 48, top: 48, width: 44, height: 44, borderRadius: "50%", background: "rgba(125,255,168,0.75)", border: "2px solid #7dffa8", pointerEvents: "none" }} />
         </div>
       )}
-      {hud.possessed && (
+      {hud.possessed && !drop && (
         <button data-possess-release
           style={{ ...P.btnBig, position: "absolute", right: 16, bottom: 16, zIndex: 7, borderColor: "#ffb45e", color: "#ffb45e", fontWeight: "bold" }}
           onClick={() => stateRef.current && stateRef.current.input.releasePossession()}>
@@ -2075,7 +2077,7 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
         </div>
         {/* The dismissed manifest waits here — and only until the next bell,
             which re-pools the offer. A skipped bell is a skipped pick. */}
-        {hud.manifest && !hud.manifest.up && !hud.gameOver && !hud.victory && (
+        {!drop && hud.manifest && !hud.manifest.up && !hud.gameOver && !hud.victory && (
           <div data-manifest-chip style={{ ...P.stat, cursor: "pointer", borderColor: "#ffd27a", color: "#ffd27a" }}
             title="the convoy is still waiting on your pick"
             onClick={() => { const C = stateRef.current; if (C && C.view.openManifest) C.view.openManifest(); }}>
@@ -2146,7 +2148,7 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
           cannot eat a combat tap; dismissible; and the assault it precedes
           marches whether or not it is ever read. The bell chip re-reads it
           (as a proper modal) any time after. */}
-      {hud.intel && hud.lastDispatch && !rereadDispatch && !hud.gameOver && !hud.victory && (
+      {!drop && hud.intel && hud.lastDispatch && !rereadDispatch && !hud.gameOver && !hud.victory && (
         <Dispatch
           dispatch={hud.lastDispatch}
           gating={false}
@@ -2170,7 +2172,7 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
           intel card (no scrim, corner-parked, only the card box takes taps),
           pick buttons armed on world time. LATER dismisses it to the top-bar
           chip; the next bell overwrites the offer either way. */}
-      {hud.manifest && hud.manifest.up && !hud.gameOver && !hud.victory && (
+      {!drop && hud.manifest && hud.manifest.up && !hud.gameOver && !hud.victory && (
         <div style={P.cardWrap}>
           <div data-manifest-card style={{ ...P.panel, position: "static", pointerEvents: "auto", borderColor: "#ffd27a", width: "min(300px, 44vw)" }}>
             <style>{`@keyframes cs-deal { from { opacity: 0; transform: translate(-14px, 10px) rotate(-6deg) scale(0.88); } to { opacity: 1; transform: var(--restT, none); } }`}</style>
@@ -2423,11 +2425,11 @@ export default function DepotGame({ onExit, resume = null, dev = false, seed: me
       {!hud.started && !hud.placing && !hud.drafting && !fatal && !dev && (
         <div style={P.ovl}>
           <div style={{ fontSize: 26, letterSpacing: 4, color: "#9fdcff" }}>COLDSNAP</div>
-          <div style={{ fontSize: 13, letterSpacing: 8, color: "#ffd27a", marginBottom: 18 }}>WINTER FRONT</div>
-          <button style={{ ...P.btn, fontSize: 15, padding: "10px 26px", borderColor: "#4aff8c", color: "#4aff8c" }} onClick={startGame}>
-            TAKE COMMAND
+          <div style={{ fontSize: 13, letterSpacing: 8, color: "#ffd27a", marginBottom: 18 }}>{drop ? "WALKER DROP" : "WINTER FRONT"}</div>
+          <button data-drop-go={drop ? "1" : undefined} style={{ ...P.btn, fontSize: 15, padding: "10px 26px", borderColor: "#4aff8c", color: "#4aff8c" }} onClick={startGame}>
+            {drop ? "TAKE THE WALKER" : "TAKE COMMAND"}
           </button>
-          <button data-menu="walk" style={{ ...P.btn, marginTop: 14, opacity: 0.8, fontSize: 12, letterSpacing: 1 }}
+          <button data-menu="walk" hidden={drop} style={{ ...P.btn, marginTop: 14, opacity: 0.8, fontSize: 12, letterSpacing: 1 }}
             onClick={() => { const C = stateRef.current; if (C && C.view.teachWalk) C.view.teachWalk(); }}>
             SHOW ME THE FRONT
           </button>

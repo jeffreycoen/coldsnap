@@ -13,7 +13,7 @@ import { captureStartView } from "./startview.js";
 // beyond the rim. makeMap bumps a fouled seed; the number returned — shown
 // and handed on — is ALWAYS the installed MAP_SEED. Every hue here is a
 // design choice (provisional); the owner's live look is the acceptance.
-export default function StartScreen({ onDepot, onDepotResume, onOutbreak, onOutbreakResume, onDemos, onDevSandbox, onControls }) {
+export default function StartScreen({ onDepot, onDepotResume, onOutbreak, onOutbreakResume, onDrop, onDemos, onDevSandbox, onControls }) {
   const [isTouch] = useState(detectTouch);
   // THE SAVED FRONT (P1 Task 3). null until the async probe lands — the menu
   // renders its normal self meanwhile and RESUME FRONT simply appears when
@@ -160,6 +160,13 @@ export default function StartScreen({ onDepot, onDepotResume, onOutbreak, onOutb
           </div>
           <div style={{ fontSize: 12, opacity: 0.92, marginTop: 4 }}>
             {obArmed ? "Tap again and the saved outbreak is gone for good." : "Both armies, one valley, and the dead loose in the towns."}
+          </div>
+        </button>
+
+        <button data-menu="drop" style={option({ borderColor: "#7fd7ff" })} onClick={() => onDrop && onDrop(newSeedRef.current)}>
+          <div style={{ color: "#9fdcff", fontSize: 15, letterSpacing: 2 }}>▶ WALKER DROP — ONE MACHINE</div>
+          <div style={{ fontSize: 12, opacity: 0.92, marginTop: 4 }}>
+            One walker against the valley. No army, no depot, no purse.
           </div>
         </button>
 

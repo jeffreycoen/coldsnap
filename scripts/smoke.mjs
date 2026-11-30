@@ -12,7 +12,7 @@
 // SMOKE_ONLY=<section[,section...]> restricts the run to a subset of
 // sections, e.g. SMOKE_ONLY=depot or SMOKE_ONLY=depot,td. Unset runs
 // everything. Sections:
-// start, demo, phone, keymap, mech, td, depot, outbreak.
+// start, demo, phone, keymap, mech, td, depot, outbreak, drop.
 // Each enabled section seeds its own localStorage/navigation preconditions
 // so any subset is runnable standalone for local iteration.
 import puppeteer from "puppeteer-core";
@@ -21,7 +21,7 @@ import { MK } from "../src/version.js";
 const URL = process.env.SMOKE_URL || "http://localhost:4173/coldsnap/";
 const CHROME = process.env.CHROME_BIN || "/usr/bin/chromium";
 
-const ALL_SECTIONS = ["start", "demo", "phone", "keymap", "mech", "td", "depot", "outbreak"];
+const ALL_SECTIONS = ["start", "demo", "phone", "keymap", "mech", "td", "depot", "outbreak", "drop"];
 const ONLY = process.env.SMOKE_ONLY
   ? process.env.SMOKE_ONLY.split(",").map((s) => s.trim()).filter(Boolean)
   : null;
@@ -228,6 +228,26 @@ try {
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.querySelector('[data-menu="outbreak"]'), { timeout: 10000 });
     ok("outbreak: ESC returns to menu", true);
+  }
+
+  // 0.7.4: WALKER DROP — the door loads, the mode mounts, the walker is taken, the mode can be left.
+  if (sectionEnabled("drop")) {
+    const dpURL = URL + (URL.includes("?") ? "&" : "?") + "seed=11";
+    await page.evaluate(() => { localStorage.setItem("coldsnap-wf-cards", JSON.stringify({ rev: 1, seen: ["*"] })); localStorage.setItem("coldsnap-screen", "menu"); });
+    await page.goto(dpURL, { waitUntil: "networkidle0" });
+    body = await text();
+    ok("drop: the front door offers WALKER DROP", body.includes("WALKER DROP — ONE MACHINE"));
+    await clickMenu("drop");
+    await page.waitForFunction(() => typeof window.__DEPOT__ === "function", { timeout: 20000 });
+    body = await text();
+    ok("drop: the opening card reads WALKER DROP", body.includes("WALKER DROP") && body.includes("TAKE THE WALKER"));
+    await page.evaluate(() => document.querySelector("[data-drop-go]").click());
+    await page.waitForFunction(() => document.querySelector("[data-mech-aiml]") || document.body.innerText.includes("MISSILES") || document.body.innerText.includes("FIRE"), { timeout: 10000 }).catch(() => {});
+    const taken = await page.evaluate(() => !document.querySelector("[data-drop-go]") && !document.querySelector("[data-possess-release]") && !document.querySelector("[data-build-toggle]"));
+    ok("drop: the walker is taken, with no RELEASE and no BUILD on screen", taken);
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.querySelector('[data-menu="drop"]'), { timeout: 10000 });
+    ok("drop: ESC returns to menu", true);
   }
 
   ok("no page errors during the run", pageErrors.length === 0);
