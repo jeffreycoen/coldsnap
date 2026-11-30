@@ -85,7 +85,7 @@ A goal is dealt only if its target exists and a walkable way reaches it. The mis
 |---|---|---|---|---|
 | T1 | 0.7.1 | The courses and the search: the two courses, the score, the breeding, the fresh-ground proof, as a measuring script. No game change. | Sonnet: the script is written and checked in the task plan; the task copies it in | LANDED — mark 0.7.1; depot-lint 0 PASS / 0 FAIL (green), smoke start,phone 9 PASS / 0 FAIL |
 | T2 | 0.7.2 | The search is run and its champion proven on fresh valleys. The report. No game change. | Sonnet: runs the script and reports | LANDED — mark 0.7.2, search seed 785446647, proof FAIL. Champion fell 65 times, today's numbers 142, on the same 20 valleys. Champion march pace 0.6846 m/s, today's 0.6965 m/s. Nothing enters the engine. Gates: depot-lint PASS, smoke start,phone 9 PASS / 0 FAIL. |
-| T3 | 0.7.3 | The new walking: the champion's ten numbers into the engine, if the proof held. | Sonnet: numbers copied from the report | PLANNED |
+| T3 | 0.7.3 | The new walking: the champion's ten numbers into the engine. | Sonnet: numbers copied from the report | LANDED — mark 0.7.3, the champion of search seed 785446647 in the engine. Gates: depot-test 1750 PASS / 0 FAIL, depot-lint PASS, smoke start,phone 9 PASS / 0 FAIL. |
 | T4 | 0.7.4 | The door and the mode: the start-screen button, the war booting with the player's side as one walker and nothing else, the enemy as the war fields it. | Sonnet | PLANNED |
 | T5 | 0.7.5 | The drop: the fall, the braking, the landing, the crater, the held war. | Sonnet | PLANNED |
 | T6 | 0.7.6 | The hands: the walker's sticks and buttons on phone and desktop, with the squad and build controls gone from this mode. | Sonnet | PLANNED |
